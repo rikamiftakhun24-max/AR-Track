@@ -18,6 +18,8 @@ jobs:
           npx cap add android
           sed -i 's#<application#<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/><uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-feature android:name="android.hardware.location.gps"/><application#' android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android --iconBackgroundColor '#000000' --splashBackgroundColor '#000000' || true
+          sed -i 's#@mipmap/ic_launcher_background#@color/ic_launcher_background#g' android/app/src/main/res/mipmap-anydpi-v26/*.xml
+          sed -i 's/#FFFFFF/#000000/I' android/app/src/main/res/values/ic_launcher_background.xml || true
           npx cap sync android
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
